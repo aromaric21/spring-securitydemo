@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "users", uniqueConstraints = {
         @UniqueConstraint(columnNames = "username"),
         @UniqueConstraint(columnNames = "email")
@@ -46,7 +47,7 @@ public class User {
     private boolean credentialsNonExpired = true;
     private boolean enabled = true;
 
-    private LocalDate credentialExpiryDate;
+    private LocalDate credentialsExpiryDate;
     private LocalDate accountExpiryDate;
 
     private String twoFactorSecret;
